@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Read messages</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="bg-dark p-2">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+          <img src="/logo.png" alt="logo" />
+        </a>
+        <a class="btn btn-sm btn-light" href="/">Home</a>
+        <a class="btn btn-sm btn-light" href="/message.html">Send message</a>
+      </div>
+    </header>
+
+    <main class="container mt-4">
+      <h1 class="mb-3">All messages</h1>
+
+      {% if messages %}
+        <div class="list-group">
+          {% for ts, item in messages.items() %}
+            <div class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <strong>{{ item.username }}</strong>
+                <small class="text-muted">{{ ts }}</small>
+              </div>
+              <div>{{ item.message }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">No messages yet.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>
